@@ -17,6 +17,8 @@ HUMAN APPROVAL
 ↓
 IMPLEMENTATION
 ↓
+GIT COMMIT
+↓
 DEPLOY
 ↓
 POST-DEPLOY VALIDATION
@@ -30,7 +32,9 @@ VERDICT
 LEARNING
 ```
 
-`SEO-EXP-001` пока не существует. Номер остаётся свободным до появления достаточных данных Яндекс Вебмастера и конкретной evidence-based opportunity.
+`SEO-EXP-001: NOT CREATED`
+
+Номер остаётся свободным до появления достаточных данных Яндекс Вебмастера и конкретной evidence-based opportunity.
 
 Если данных недостаточно, допустимый вывод: `INSUFFICIENT_DATA`.
 

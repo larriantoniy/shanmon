@@ -29,5 +29,8 @@ Their SEO impact is currently unknown.
 
 They are historical pre-baseline changes, not isolated controlled experiments.
 
-Any future change in indexing, impressions, queries, positions or clicks
+Future changes in indexing, queries, impressions,
+positions, CTR or clicks
 must not automatically be attributed to these changes.
+
+Correlation does not establish causation.

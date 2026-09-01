@@ -30,7 +30,7 @@ LEARNING
 
 - SiteMind пока не разрабатывается.
 - Сначала проводятся 3–5 manual SEO experiments, затем оценивается, что имеет смысл автоматизировать.
-- Codex отвечает за **HOW**: изучение реализации, минимальное изменение, проверку и build.
+- Codex отвечает за **HOW**: implementation, tests, build, code changes и commit/PR только по явному запросу.
 - SEO/SiteMind workflow отвечает за **WHAT + WHY**: наблюдение, evidence, гипотезу и критерии измерения.
 - Значимые изменения требуют human approval.
 - `correlation != causation`: изменение метрик не доказывает причинный эффект без сопоставимого baseline и observation window.
