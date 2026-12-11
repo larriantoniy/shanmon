@@ -10,34 +10,92 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () {
+        (m[i].a = m[i].a || []).push(arguments);
+      };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) {
+          return;
+        }
+      }
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=107081419", "ym");
+
+    ym(107081419, "init", {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: "dataLayer",
+      referrer: document.referrer,
+      url: location.href,
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
+  </script>
+  <!-- /Yandex.Metrika counter -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://shanmon74.ru/"},
+      {"@type": "ListItem", "position": 2, "name": "Характеристики", "item": "https://shanmon74.ru/harakteristiki/"}
+    ]
+  }
+  </script>
 </head>
-<body>
-  <header class="site-header">
+<body class="page page--specifications">
+  <noscript>
+    <div>
+      <img src="https://mc.yandex.ru/watch/107081419" style="position: absolute; left: -9999px;" alt="">
+    </div>
+  </noscript>
+  <header class="site-header site-header--secondary">
     <div class="container nav">
       <a class="site-logo" href="/" aria-label="Экскаватор-погрузчик SHANMON 388H в Челябинске">
         <span class="logo-brand">SHANMON</span>
         <span class="logo-desc">Экскаватор-погрузчик 388H</span>
         <span class="logo-geo">Челябинск / Урал</span>
       </a>
-      <nav class="menu" aria-label="Основная навигация">
+      <details class="nav-menu" open>
+        <summary>Меню</summary>
+        <nav class="menu" aria-label="Основная навигация">
         <a href="/#price">Цена</a>
         <a href="/harakteristiki/">Характеристики</a>
         <a href="/#package">Комплектация</a>
         <a href="/lizing/">Лизинг</a>
         <a href="/zapchasti-shanmon/">Запчасти</a>
         <a href="/#gallery">Фото</a>
-      </nav>
+        <a href="/#contacts" class="menu__contact">Контакты</a>
+        </nav>
+      </details>
       <a href="tel:+79320199993" class="header-phone" aria-label="Позвонить: +7 932 019-99-93"><img src="/phone.svg" alt=""><span>+7 932 019-99-93</span></a>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
+  <main id="main">
+    <section class="hero hero--reference hero--breadcrumb">
+      <nav class="container breadcrumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li><a href="/">Главная</a></li>
+          <li><a href="/harakteristiki/" aria-current="page">Характеристики</a></li>
+        </ol>
+      </nav>
+      <div class="container hero__grid">
         <div class="hero__copy">
           <h1>Технические характеристики SHANMON 388H</h1>
           <p class="lead">На странице собраны технические параметры экскаватора-погрузчика <a href="/">SHANMON 388H</a>: размеры, двигатель, рабочие параметры, трансмиссия, гидравлика и заправочные объёмы.</p>
-          <ul class="hero__stats">
+        </div>
+        <div class="hero__media"><div class="hero__image"><img src="/images/shanmon-388h-hero.webp" alt="Экскаватор-погрузчик SHANMON 388H" width="1482" height="989" fetchpriority="high" decoding="async"></div></div>
+          <ul class="hero__stats reference-summary">
             <li>
               <span>10800 кг</span>
               <small>эксплуатационная масса</small>
@@ -63,14 +121,25 @@
               <small>ковш экскаваторной стрелы</small>
             </li>
           </ul>
-        </div>
       </div>
     </section>
 
+    <nav class="container section-jumps" aria-label="Разделы характеристик">
+      <ul>
+        <li><a href="#main-parameters">Основные параметры</a></li>
+        <li><a href="#dimensions">Габариты и рабочие размеры</a></li>
+        <li><a href="#engine">Двигатель</a></li>
+        <li><a href="#transmission">Трансмиссия и ходовая</a></li>
+        <li><a href="#hydraulics">Гидравлическая система</a></li>
+        <li><a href="#cab">Кабина и управление</a></li>
+        <li><a href="#fluid-capacities">Заправочные объёмы</a></li>
+      </ul>
+    </nav>
+
     <section class="section section--light">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Основные параметры</h2>
+          <h2 id="main-parameters">Основные параметры</h2>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -87,9 +156,11 @@
     </section>
 
     <section class="section">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Габариты и рабочие размеры</h2>
+          <h2 id="dimensions">Габариты и рабочие размеры</h2>
+          <p>Общая длина — 6450 ±50 мм, ширина по внешнему краю шин — 2490 ±20 мм. Высота до верха кабины — 3120 ±20 мм; общая высота до верха экскаваторной стрелы — 3940 ±20 мм. Эксплуатационная масса — 10 800 кг.</p>
+          <a href="/#price" class="text-link">Узнать цену SHANMON 388H</a>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -116,9 +187,9 @@
     </section>
 
     <section class="section section--light">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Двигатель</h2>
+          <h2 id="engine">Двигатель</h2>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -137,9 +208,9 @@
     </section>
 
     <section class="section">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Трансмиссия и ходовая</h2>
+          <h2 id="transmission">Трансмиссия и ходовая</h2>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -160,9 +231,9 @@
     </section>
 
     <section class="section section--light">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Гидравлическая система</h2>
+          <h2 id="hydraulics">Гидравлическая система</h2>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -177,9 +248,9 @@
     </section>
 
     <section class="section">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Кабина и управление</h2>
+          <h2 id="cab">Кабина и управление</h2>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -196,9 +267,9 @@
     </section>
 
     <section class="section section--light">
-      <div class="container">
+      <div class="container section-layout">
         <div class="section__head">
-          <h2>Заправочные объёмы</h2>
+          <h2 id="fluid-capacities">Заправочные объёмы</h2>
         </div>
         <div class="table-wrap">
           <table class="specs">
@@ -237,6 +308,7 @@
       </div>
       <div>
         <p>© 2026 SHANMON. Все права защищены.</p>
+        <a href="/#contacts" class="text-link">Контакты</a>
       </div>
     </div>
   </footer>
