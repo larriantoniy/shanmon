@@ -21,7 +21,9 @@ Reality Checker независимо: SEO **510/510**, full browser **326/326**,
 - Raw analytics, прежние отчёты, snapshots и прототипы архивируются вне рабочей копии.
 - В Git остаются код, тесты, минимальные публичные test contracts, синтетические fixtures и активная документация.
 - Collector по умолчанию относится только к SHANMON; offline suite после очистки **55/55**.
-- Локальные коммиты и merge в `main` разрешены текущей задачей; push/deploy не разрешены.
+- Cleanup завершён и локально слит в `main`: site `8cde040`, cleanup `8f4e20c`, merge `680ac9c`. Исходная ветка сохранена; push/deploy не выполнялись.
+- Post-merge: build, unit8/8, negativeSEO8/8, collector55/55, full browser326/326, SEO+selftests513/513, built runtime123/123 — PASS;17/17 защищённых hashes unchanged.
+- Independent cleanup/runtime/staging review PASS; полная эквивалентность498 substantive SEO assertions подтверждена отдельно. Raw artifacts не tracked; финальные evidence также перенесены в приватный архив.
 
 ## Не подтверждено
 Production indexing, поисковый рост, реальные заявки/доставка форм, цели, field CWV/INP, реальные устройства и полный assistive-technology audit.

@@ -6,6 +6,7 @@
 ## Структура
 - `pre-cleanup/` — копия исходников, конфигурации и документации перед очисткой.
 - `history/reports/` — исторические отчёты, screenshots, traces, snapshots, SEO evidence.
+- `history/cleanup-final-reports/` — свежая независимая cleanup-проверка и post-merge QA;278 файлов, hashes в `manifests/cleanup-final-reports.json`.
 - `history/prototypes/` — прежние A/B/C, не активный дизайн.
 - `history/docs/seo/`, `history/docs/research/` — прежние baseline/research материалы.
 - `history/.opencode/` — старые backup-конфигурации.
