@@ -1,0 +1,9 @@
+{
+  "date_from": "2026-12-01",
+  "date_to": "2026-12-07",
+  "count": "2",
+  "queries": [
+    {"query_id": "q1", "query_text": "экскаватор погрузчик", "indicators": {"TOTAL_SHOWS": 100, "TOTAL_CLICKS": 8, "AVG_SHOW_POSITION": 12.4}},
+    {"query_id": "q2", "query_text": "погрузчик", "indicators": {"TOTAL_SHOWS": 0, "TOTAL_CLICKS": 0, "AVG_SHOW_POSITION": 40.1}}
+  ]
+}

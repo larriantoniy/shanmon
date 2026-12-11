@@ -1,3 +1,30 @@
 node_modules/
 dist/
 .vite/
+
+# Machine-local history, analytics and generated acceptance artifacts.
+/reports/
+/prototypes/
+/.local/
+/archives/
+/docs/seo/baselines/
+tools/yandex/output/
+.opencode/backups/
+.opencode/*.backup*
+__pycache__/
+*.py[cod]
+/test-results/
+/playwright-report/
+/coverage/
+**/coverage-*.json
+*.trace.zip
+*.log
+.DS_Store
+
+# Credentials are never project content. Keep explicit example templates usable.
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key

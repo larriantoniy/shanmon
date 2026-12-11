@@ -1,39 +1,18 @@
-# SiteMind SEO documentation
+# SEO SHANMON
 
-Документация `docs/seo/` ведёт ручной процесс SiteMind experiments для `shanmon74.ru`.
+Пять текущих URL сохранены. Завершённые локальные улучшения приняты независимо; индексация и поисковый рост после публикации не измерены.
 
-```text
-BASELINE
-↓
-OBSERVATION
-↓
-EVIDENCE
-↓
-HYPOTHESIS
-↓
-MANUAL SEO EXPERIMENT
-↓
-MEASUREMENT
-↓
-VERDICT
-↓
-LEARNING
-```
+## Процесс
+1. Анализировать только SHANMON-only обезличенный snapshot; не читать секреты.
+2. Сохранять scope/периоды/регионы: не суммировать пересекающиеся запросы и регионы.
+3. Фиксировать query→URL intent, фактологическую основу, гипотезу и разрешённые изменения.
+4. Сохранять текущий дизайн/URL/формы; новые страницы — только при самостоятельной ценности.
+5. Выполнять build, SEO/source checks, browser QA и независимый review.
+6. Не называть impressions/visits лидами, API demand — Wordstat частотностью, локальный PASS — ростом.
 
-## Структура
-
-- `baselines/` — неизменяемые точки измерения, полученные из фактических данных.
-- `changes/` — исторические изменения, сделанные до baseline либо вне изолированного эксперимента.
-- `experiments/` — только контролируемые ручные SEO experiments после появления evidence.
-
-## Правила работы
-
-- SiteMind пока не разрабатывается.
-- Сначала проводятся 3–5 manual SEO experiments, затем оценивается, что имеет смысл автоматизировать.
-- Codex отвечает за **HOW**: implementation, tests, build, code changes и commit/PR только по явному запросу.
-- SEO/SiteMind workflow отвечает за **WHAT + WHY**: наблюдение, evidence, гипотезу и критерии измерения.
-- Значимые изменения требуют human approval.
-- `correlation != causation`: изменение метрик не доказывает причинный эффект без сопоставимого baseline и observation window.
-- Отсутствие доказательства улучшения не является успехом.
-
-> Нет SEO-изменения без зафиксированных baseline, evidence, hypothesis, measurement и learning.
+## Данные и тесты
+- Исходные экспорты и исторические отчёты: [LOCAL_ARCHIVE.md](../LOCAL_ARCHIVE.md), вне Git.
+- Активный collector: [README](../../tools/yandex/README.md).
+- Проверки: [BROWSER_QA.md](../BROWSER_QA.md).
+- Разрешённые факты: [PRODUCT_FACTS.md](../PRODUCT_FACTS.md).
+- Semantic JSON-LD parseability не означает Google rich-result eligibility.

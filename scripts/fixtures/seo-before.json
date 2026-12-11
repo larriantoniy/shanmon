@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "provenance": {
+    "source": "growth-baseline-20261211-112326",
+    "sha256": {
+      "index.html": "b6fd3cb1e3a4be1b913b8df8c02ce7ac63e5403a8b11b18d9cddc6a81f781c72",
+      "styles.css": "39a0a1f33d8df5b17d557d129df915f181e7a8d6b7b0cab9ec52de80b8888b90",
+      "app.js": "57db73ca21b6d6633f1a2f2d2f435a1cf5c0058bba5b2da5f5e56285eefb689c",
+      "harakteristiki/index.html": "e04f1f5a6ed393b8b476bc29631978a542e3fa1d8cf1c2fe4f15e92694412967",
+      "lizing/index.html": "9901712f509710df014100f0f44bacf7bc98003dab37dee8dbbb0331f5fb589e",
+      "shanmon-388/index.html": "8b1b10c0f82598aa5cc00df98733dd56ae158dc1c57c1c8559df63c06629c6a9",
+      "zapchasti-shanmon/index.html": "f7c9d46a1f1999c4ccf5490af55f4b7efaa2295865335bbcfe8d1766756cb6fc",
+      "public/robots.txt": "3c9f323e7105fc53fdc3b5f159567bc57f3244aa8b926492f605902fac320486",
+      "public/sitemap.xml": "b5e51e5aae26c482025f9855cd4a706770fe15348f6f113f2a2dcd892ce13809",
+      "vite.config.js": "331298c6e358d52889b229024805c0d392bde752540c9e1bda58ae4d39eec447",
+      "package.json": "9866fe56bb6187ccf0ac7f0d74ceb81f5f2909b0b9f1adfa1268d259b2885467",
+      "package-lock.json": "7fc3ac42390a47275f39e1681984edae1235b883f84def23e8afc2530c0a8a21"
+    }
+  },
+  "paths": [
+    "/",
+    "/lizing/",
+    "/harakteristiki/",
+    "/shanmon-388/",
+    "/zapchasti-shanmon/"
+  ],
+  "intents": {
+    "/": "model-purchase",
+    "/harakteristiki/": "technical-specifications",
+    "/lizing/": "leasing-request",
+    "/shanmon-388/": "model-comparison",
+    "/zapchasti-shanmon/": "parts-selection"
+  },
+  "appSHA256": "57db73ca21b6d6633f1a2f2d2f435a1cf5c0058bba5b2da5f5e56285eefb689c",
+  "routes": {
+    "/": {
+      "h1": [
+        "Экскаватор-погрузчик SHANMON 388H"
+      ],
+      "forms": [
+        {
+          "tag": "form",
+          "attrs": {
+            "id": "request-form",
+            "action": "https://formspree.io/f/xppzpzqj",
+            "method": "post"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "source",
+            "value": "SHANMON 388H — главная"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "subject",
+            "value": "Новая заявка с shanmon74.ru — SHANMON 388H"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "id": "request-name",
+            "type": "text",
+            "name": "name",
+            "autocomplete": "name",
+            "required": null
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "id": "request-phone",
+            "type": "tel",
+            "name": "phone",
+            "autocomplete": "tel",
+            "required": null
+          }
+        },
+        {
+          "tag": "select",
+          "attrs": {
+            "id": "request-type",
+            "name": "request_type"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "price_quote"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "leasing"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "other"
+          }
+        },
+        {
+          "tag": "textarea",
+          "attrs": {
+            "id": "request-message",
+            "name": "message"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "id": "request-consent",
+            "type": "checkbox",
+            "name": "consent",
+            "required": null
+          }
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "id": "request-submit",
+            "type": "submit"
+          }
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "id": "request-new",
+            "type": "button"
+          }
+        }
+      ],
+      "titles": [
+        "Купить экскаватор-погрузчик SHANMON 388H — запрос КП"
+      ],
+      "descriptions": [
+        "Экскаватор-погрузчик SHANMON 388H. Запросите коммерческое предложение и изучите технические характеристики модели."
+      ],
+      "counterScripts": [
+        "<script type=\"text/javascript\">\n    (function (m, e, t, r, i, k, a) {\n      m[i] = m[i] || function () {\n        (m[i].a = m[i].a || []).push(arguments);\n      };\n      m[i].l = 1 * new Date();\n      for (var j = 0; j < document.scripts.length; j++) {\n        if (document.scripts[j].src === r) {\n          return;\n        }\n      }\n      k = e.createElement(t);\n      a = e.getElementsByTagName(t)[0];\n      k.async = 1;\n      k.src = r;\n      a.parentNode.insertBefore(k, a);\n    })(window, document, \"script\", \"https://mc.yandex.ru/metrika/tag.js?id=107081419\", \"ym\");\n\n    ym(107081419, \"init\", {\n      ssr: true,\n      webvisor: true,\n      clickmap: true,\n      ecommerce: \"dataLayer\",\n      referrer: document.referrer,\n      url: location.href,\n      accurateTrackBounce: true,\n      trackLinks: true\n    });\n  </script>"
+      ],
+      "counterNoscripts": [
+        "<noscript>\n    <div>\n      <img src=\"https://mc.yandex.ru/watch/107081419\" style=\"position: absolute; left: -9999px;\" alt=\"\">\n    </div>\n  </noscript>"
+      ],
+      "metrika": [
+        {
+          "tag": "script",
+          "attrs": {
+            "type": "text/javascript"
+          },
+          "code": "\n    (function (m, e, t, r, i, k, a) {\n      m[i] = m[i] || function () {\n        (m[i].a = m[i].a || []).push(arguments);\n      };\n      m[i].l = 1 * new Date();\n      for (var j = 0; j < document.scripts.length; j++) {\n        if (document.scripts[j].src === r) {\n          return;\n        }\n      }\n      k = e.createElement(t);\n      a = e.getElementsByTagName(t)[0];\n      k.async = 1;\n      k.src = r;\n      a.parentNode.insertBefore(k, a);\n    })(window, document, \"script\", \"https://mc.yandex.ru/metrika/tag.js?id=107081419\", \"ym\");\n\n    ym(107081419, \"init\", {\n      ssr: true,\n      webvisor: true,\n      clickmap: true,\n      ecommerce: \"dataLayer\",\n      referrer: document.referrer,\n      url: location.href,\n      accurateTrackBounce: true,\n      trackLinks: true\n    });\n  "
+        },
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://mc.yandex.ru/watch/107081419",
+            "style": "position: absolute; left: -9999px;",
+            "alt": ""
+          },
+          "code": ""
+        }
+      ],
+      "integrations": [
+        {
+          "attrs": {
+            "type": "text/javascript"
+          },
+          "code": "\n    (function (m, e, t, r, i, k, a) {\n      m[i] = m[i] || function () {\n        (m[i].a = m[i].a || []).push(arguments);\n      };\n      m[i].l = 1 * new Date();\n      for (var j = 0; j < document.scripts.length; j++) {\n        if (document.scripts[j].src === r) {\n          return;\n        }\n      }\n      k = e.createElement(t);\n      a = e.getElementsByTagName(t)[0];\n      k.async = 1;\n      k.src = r;\n      a.parentNode.insertBefore(k, a);\n    })(window, document, \"script\", \"https://mc.yandex.ru/metrika/tag.js?id=107081419\", \"ym\");\n\n    ym(107081419, \"init\", {\n      ssr: true,\n      webvisor: true,\n      clickmap: true,\n      ecommerce: \"dataLayer\",\n      referrer: document.referrer,\n      url: location.href,\n      accurateTrackBounce: true,\n      trackLinks: true\n    });\n  "
+        }
+      ],
+      "otherIntegrations": [],
+      "modules": [
+        {
+          "type": "module",
+          "src": "/app.js"
+        }
+      ],
+      "numericPrices": [],
+      "guardedSchema": {},
+      "visibleCopySHA256": "ded504d55b6f4c2f0d255c0cc4507ef22c9655e5cd48dfa67532aeec6e8714a4",
+      "schemaSHA256": "3208641695d692a7ca2c172283ec9ad0545e8d08136f368784b89ee9c9724cd5"
+    },
+    "/lizing/": {
+      "h1": [
+        "SHANMON 388H в лизинг"
+      ],
+      "forms": [
+        {
+          "tag": "form",
+          "attrs": {
+            "action": "https://formspree.io/f/xppzpzqj",
+            "method": "post"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "source",
+            "value": "SHANMON 388H — лизинг"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "subject",
+            "value": "Новая заявка с shanmon74.ru — лизинг SHANMON 388H"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "text",
+            "name": "name",
+            "autocomplete": "name",
+            "required": null
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "tel",
+            "name": "phone",
+            "autocomplete": "tel",
+            "required": null
+          }
+        },
+        {
+          "tag": "select",
+          "attrs": {
+            "name": "request_type"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "price_quote"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "leasing"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "other"
+          }
+        },
+        {
+          "tag": "textarea",
+          "attrs": {
+            "name": "message"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "checkbox",
+            "name": "consent",
+            "required": null
+          }
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "type": "submit"
+          }
+        }
+      ],
+      "titles": [
+        "SHANMON 388H в лизинг — взнос от 10% | ООО «АМУР»"
+      ],
+      "descriptions": [
+        "SHANMON 388H в лизинг: первоначальный взнос от 10%, срок от 1 до 5 лет, удорожание до 5%. ООО «АМУР» поможет оформить покупку техники через лизинговую компанию."
+      ],
+      "counterScripts": [],
+      "counterNoscripts": [],
+      "metrika": [],
+      "integrations": [],
+      "otherIntegrations": [],
+      "modules": [
+        {
+          "type": "module",
+          "src": "/app.js"
+        }
+      ],
+      "numericPrices": [],
+      "guardedSchema": {},
+      "visibleCopySHA256": "02b2f0e4437ee3991291fae69c83d764eb3e2d8b8a1b88cdf74448de7ae074fd",
+      "schemaSHA256": "9d3374df281d12a58316bc76c27518ab4f6c42435723acf380b07e86ed13cc40"
+    },
+    "/harakteristiki/": {
+      "h1": [
+        "Технические характеристики SHANMON 388H"
+      ],
+      "forms": [],
+      "titles": [
+        "SHANMON 388H характеристики — технические параметры и размеры"
+      ],
+      "descriptions": [
+        "Технические характеристики SHANMON 388H: двигатель YUCHAI, мощность 102 л.с., эксплуатационная масса 10 800 кг, размеры, ковши, трансмиссия, мосты CARRARO и рабочие параметры."
+      ],
+      "counterScripts": [],
+      "counterNoscripts": [],
+      "metrika": [],
+      "integrations": [],
+      "otherIntegrations": [],
+      "modules": [
+        {
+          "type": "module",
+          "src": "/app.js"
+        }
+      ],
+      "numericPrices": [],
+      "guardedSchema": {},
+      "visibleCopySHA256": "370060bf316456770ef3b95062dee0df59eb50c6edf08208a9f60485b79a183f",
+      "schemaSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "/shanmon-388/": {
+      "h1": [
+        "Экскаватор-погрузчик SHANMON 388"
+      ],
+      "forms": [
+        {
+          "tag": "form",
+          "attrs": {
+            "action": "https://formspree.io/f/xppzpzqj",
+            "method": "post"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "source",
+            "value": "SHANMON 388 — страница модели"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "subject",
+            "value": "Новая заявка с shanmon74.ru — SHANMON 388"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "text",
+            "name": "name",
+            "autocomplete": "name",
+            "required": null
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "tel",
+            "name": "phone",
+            "autocomplete": "tel",
+            "required": null
+          }
+        },
+        {
+          "tag": "select",
+          "attrs": {
+            "name": "request_type"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "shanmon_388_price_quote"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "shanmon_388_configuration"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "shanmon_388_leasing"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "other"
+          }
+        },
+        {
+          "tag": "textarea",
+          "attrs": {
+            "name": "message"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "checkbox",
+            "name": "consent",
+            "required": null
+          }
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "type": "submit"
+          }
+        }
+      ],
+      "titles": [
+        "Экскаватор-погрузчик SHANMON 388 — характеристики, цена, купить"
+      ],
+      "descriptions": [
+        "Экскаватор-погрузчик SHANMON 388 под заказ: характеристики, комплектация и сравнение с SHANMON 388H. Запросите стоимость и коммерческое предложение у ООО «АМУР»."
+      ],
+      "counterScripts": [],
+      "counterNoscripts": [],
+      "metrika": [],
+      "integrations": [],
+      "otherIntegrations": [],
+      "modules": [
+        {
+          "type": "module",
+          "src": "/app.js"
+        }
+      ],
+      "numericPrices": [],
+      "guardedSchema": {},
+      "visibleCopySHA256": "ad1b45678a8fd084c0e834404ae71897f4aaa749e75855e5523de0dacdd98d66",
+      "schemaSHA256": "cc3e4e1655ed9bda0e8fe51ea92b140e47f7f655b427c4345b037ea7c98e6e2b"
+    },
+    "/zapchasti-shanmon/": {
+      "h1": [
+        "Запчасти для SHANMON 388H и 388"
+      ],
+      "forms": [
+        {
+          "tag": "form",
+          "attrs": {
+            "action": "https://formspree.io/f/xppzpzqj",
+            "method": "post"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "source",
+            "value": "Запчасти SHANMON"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "hidden",
+            "name": "subject",
+            "value": "Новый запрос запчасти с shanmon74.ru"
+          }
+        },
+        {
+          "tag": "select",
+          "attrs": {
+            "name": "model",
+            "required": null
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": ""
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "SHANMON 388H"
+          }
+        },
+        {
+          "tag": "option",
+          "attrs": {
+            "value": "SHANMON 388"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "text",
+            "name": "part",
+            "required": null
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "text",
+            "name": "name",
+            "autocomplete": "name",
+            "required": null
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "tel",
+            "name": "phone",
+            "autocomplete": "tel",
+            "required": null
+          }
+        },
+        {
+          "tag": "textarea",
+          "attrs": {
+            "name": "message"
+          }
+        },
+        {
+          "tag": "input",
+          "attrs": {
+            "type": "checkbox",
+            "name": "consent",
+            "required": null
+          }
+        },
+        {
+          "tag": "button",
+          "attrs": {
+            "type": "submit"
+          }
+        }
+      ],
+      "titles": [
+        "Запчасти SHANMON 388H и 388 — купить запчасти для экскаватора-погрузчика"
+      ],
+      "descriptions": [
+        "Запчасти для экскаваторов-погрузчиков SHANMON 388H и 388 под заказ. Назовите модель техники и нужную деталь — менеджер ООО «АМУР» поможет с подбором и стоимостью."
+      ],
+      "counterScripts": [],
+      "counterNoscripts": [],
+      "metrika": [],
+      "integrations": [],
+      "otherIntegrations": [],
+      "modules": [
+        {
+          "type": "module",
+          "src": "/app.js"
+        }
+      ],
+      "numericPrices": [],
+      "guardedSchema": {},
+      "visibleCopySHA256": "87b5175b406e0e5a13116cecd6bb61947d0e6846b81eee789899a944a1ce6f89",
+      "schemaSHA256": "3fde74ee08fe992ba8c5cd5732719b9798522f4156141aaacd8e77d0e77c6041"
+    }
+  }
+}

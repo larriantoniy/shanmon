@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "provenance": {
+    "source": "baseline-20261209-final/results.json",
+    "sha256": "cecb91e5fae16bd7fc2ac1dd3fdeb70035dd29a2c972255d83fbbe1034167d8d"
+  },
+  "checks": [
+    {
+      "name": "desktop: no document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "desktop: primary CTA visible in first viewport",
+      "pass": true
+    },
+    {
+      "name": "desktop: axe no serious/critical violations",
+      "pass": false
+    },
+    {
+      "name": "desktop: keyboard focus not occluded",
+      "pass": true
+    },
+    {
+      "name": "desktop: navigation links keyboard reachable",
+      "pass": false
+    },
+    {
+      "name": "desktop: reduced-motion disables smooth scroll",
+      "pass": true
+    },
+    {
+      "name": "desktop: CTA reaches contact section",
+      "pass": true
+    },
+    {
+      "name": "desktop: no JS exceptions or local HTTP errors",
+      "pass": true
+    },
+    {
+      "name": "tablet: no document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "tablet: primary CTA visible in first viewport",
+      "pass": true
+    },
+    {
+      "name": "tablet: axe no serious/critical violations",
+      "pass": false
+    },
+    {
+      "name": "tablet: keyboard focus not occluded",
+      "pass": true
+    },
+    {
+      "name": "tablet: menu opens",
+      "pass": true
+    },
+    {
+      "name": "tablet: Escape closes menu",
+      "pass": false
+    },
+    {
+      "name": "tablet: menu closes after anchor",
+      "pass": true
+    },
+    {
+      "name": "tablet: outside click closes menu",
+      "pass": true
+    },
+    {
+      "name": "tablet: reduced-motion disables smooth scroll",
+      "pass": true
+    },
+    {
+      "name": "tablet: CTA reaches contact section",
+      "pass": true
+    },
+    {
+      "name": "tablet: no JS exceptions or local HTTP errors",
+      "pass": true
+    },
+    {
+      "name": "mobile360: no document horizontal overflow",
+      "pass": false
+    },
+    {
+      "name": "mobile360: primary CTA visible in first viewport",
+      "pass": true
+    },
+    {
+      "name": "mobile360: axe no serious/critical violations",
+      "pass": false
+    },
+    {
+      "name": "mobile360: keyboard focus not occluded",
+      "pass": true
+    },
+    {
+      "name": "mobile360: menu opens",
+      "pass": true
+    },
+    {
+      "name": "mobile360: Escape closes menu",
+      "pass": false
+    },
+    {
+      "name": "mobile360: menu closes after anchor",
+      "pass": true
+    },
+    {
+      "name": "mobile360: outside click closes menu",
+      "pass": true
+    },
+    {
+      "name": "mobile360: reduced-motion disables smooth scroll",
+      "pass": true
+    },
+    {
+      "name": "mobile360: CTA reaches contact section",
+      "pass": true
+    },
+    {
+      "name": "mobile360: table keyboard scroll",
+      "pass": true
+    },
+    {
+      "name": "mobile360: no JS exceptions or local HTTP errors",
+      "pass": true
+    },
+    {
+      "name": "mobile390: no document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "mobile390: primary CTA visible in first viewport",
+      "pass": true
+    },
+    {
+      "name": "mobile390: axe no serious/critical violations",
+      "pass": false
+    },
+    {
+      "name": "mobile390: keyboard focus not occluded",
+      "pass": true
+    },
+    {
+      "name": "mobile390: menu opens",
+      "pass": true
+    },
+    {
+      "name": "mobile390: Escape closes menu",
+      "pass": false
+    },
+    {
+      "name": "mobile390: menu closes after anchor",
+      "pass": true
+    },
+    {
+      "name": "mobile390: outside click closes menu",
+      "pass": true
+    },
+    {
+      "name": "mobile390: reduced-motion disables smooth scroll",
+      "pass": true
+    },
+    {
+      "name": "mobile390: CTA reaches contact section",
+      "pass": true
+    },
+    {
+      "name": "mobile390: table keyboard scroll",
+      "pass": true
+    },
+    {
+      "name": "mobile390: no JS exceptions or local HTTP errors",
+      "pass": true
+    },
+    {
+      "name": "mobile430: no document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "mobile430: primary CTA visible in first viewport",
+      "pass": true
+    },
+    {
+      "name": "mobile430: axe no serious/critical violations",
+      "pass": false
+    },
+    {
+      "name": "mobile430: keyboard focus not occluded",
+      "pass": true
+    },
+    {
+      "name": "mobile430: menu opens",
+      "pass": true
+    },
+    {
+      "name": "mobile430: Escape closes menu",
+      "pass": false
+    },
+    {
+      "name": "mobile430: menu closes after anchor",
+      "pass": true
+    },
+    {
+      "name": "mobile430: outside click closes menu",
+      "pass": true
+    },
+    {
+      "name": "mobile430: reduced-motion disables smooth scroll",
+      "pass": true
+    },
+    {
+      "name": "mobile430: CTA reaches contact section",
+      "pass": true
+    },
+    {
+      "name": "mobile430: table keyboard scroll",
+      "pass": true
+    },
+    {
+      "name": "mobile430: no JS exceptions or local HTTP errors",
+      "pass": true
+    },
+    {
+      "name": "landscape: no document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "landscape: primary CTA visible in first viewport",
+      "pass": false
+    },
+    {
+      "name": "landscape: axe no serious/critical violations",
+      "pass": false
+    },
+    {
+      "name": "landscape: keyboard focus not occluded",
+      "pass": true
+    },
+    {
+      "name": "landscape: menu opens",
+      "pass": true
+    },
+    {
+      "name": "landscape: Escape closes menu",
+      "pass": false
+    },
+    {
+      "name": "landscape: menu closes after anchor",
+      "pass": true
+    },
+    {
+      "name": "landscape: outside click closes menu",
+      "pass": true
+    },
+    {
+      "name": "landscape: reduced-motion disables smooth scroll",
+      "pass": true
+    },
+    {
+      "name": "landscape: CTA reaches contact section",
+      "pass": true
+    },
+    {
+      "name": "landscape: no JS exceptions or local HTTP errors",
+      "pass": true
+    },
+    {
+      "name": "form: empty required fields block POST",
+      "pass": true
+    },
+    {
+      "name": "form: malformed phone rejected",
+      "pass": false
+    },
+    {
+      "name": "form success: stays on local site with accessible feedback",
+      "pass": false
+    },
+    {
+      "name": "form server-error: stays on local site with accessible feedback",
+      "pass": false
+    },
+    {
+      "name": "form network-error: stays on local site with accessible feedback",
+      "pass": false
+    },
+    {
+      "name": "form: duplicate submit prevented",
+      "pass": false
+    },
+    {
+      "name": "form double-submit: stays on local site with accessible feedback",
+      "pass": false
+    },
+    {
+      "name": "smoke /harakteristiki/ 1440: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /harakteristiki/ 390: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /lizing/ 1440: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /lizing/ 390: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /shanmon-388/ 1440: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /shanmon-388/ 390: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /zapchasti-shanmon/ 1440: render",
+      "pass": true
+    },
+    {
+      "name": "smoke /zapchasti-shanmon/ 390: render",
+      "pass": true
+    },
+    {
+      "name": "local link /",
+      "pass": true
+    },
+    {
+      "name": "local link /#price",
+      "pass": true
+    },
+    {
+      "name": "local link /harakteristiki/",
+      "pass": true
+    },
+    {
+      "name": "local link /#package",
+      "pass": true
+    },
+    {
+      "name": "local link /#attachments",
+      "pass": true
+    },
+    {
+      "name": "local link /lizing/",
+      "pass": true
+    },
+    {
+      "name": "local link /zapchasti-shanmon/",
+      "pass": true
+    },
+    {
+      "name": "local link #contacts",
+      "pass": true
+    },
+    {
+      "name": "local link /shanmon-388/",
+      "pass": true
+    },
+    {
+      "name": "local link #hero",
+      "pass": true
+    }
+  ]
+}
