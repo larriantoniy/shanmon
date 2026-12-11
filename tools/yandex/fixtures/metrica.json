@@ -1,0 +1,14 @@
+{
+  "query": {"id": "synthetic", "date1": "2026-12-01", "date2": "2026-12-07"},
+  "total_rows": 2,
+  "data": [
+    {
+      "dimensions": [{"name": "organic"}],
+      "metrics": [120, 95, 210]
+    },
+    {
+      "dimensions": [{"name": "direct"}],
+      "metrics": [40, 32, 63]
+    }
+  ]
+}

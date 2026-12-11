@@ -1,0 +1,9 @@
+{
+  "query": {"id": "synthetic", "date1": "2026-12-01", "date2": "2026-12-07", "offset": 3},
+  "total_rows": 4,
+  "sampled": false,
+  "data": [
+    {"dimensions": [{"name": "direct"}], "metrics": [40, 32, 63]},
+    {"dimensions": [{"name": "referral"}], "metrics": [12, 9, 20]}
+  ]
+}

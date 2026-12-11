@@ -1,0 +1,19 @@
+SHANMON homepage image sources and permission record
+Owner confirmation: 2026-12-10, owner explicitly confirmed permission/right to use accessory photographs from https://shanmon-diler.ru on the SHANMON project. PRODUCT_FACTS.md records this bounded permission. These local copies are for the existing equipment-category display only; images do not establish SHANMON 388H compatibility, stock, supply or offer availability.
+
+Hero:
+Local file: /images/shanmon-388h-hero.webp
+Source: project asset assets/ekskavator-pogruzchik-shanmon-388h.webp
+Permission: owner confirmed use of photographs already in the project on 2026-12-10.
+
+Accessory images (downloaded from the public equipment section rendered on https://shanmon-diler.ru/; no site markup, copy or layout copied):
+- Pallet forks — `/images/attachments/pallet-forks.png` — https://thb.tildacdn.com/tild6365-6162-4932-a132-373861306333/polar-badger-forks-b.jpg
+- Mixer bucket — `/images/attachments/attachment-photo-2.png` — https://thb.tildacdn.com/tild3833-3532-4565-b965-303433323736/_-PhotoRoompng-Photo.png
+- Utility brush — `/images/attachments/attachment-photo-3.png` — https://thb.tildacdn.com/tild6665-6362-4438-a539-386630666262/__LGCM_photo-resizer.png
+- Pivoting blade — `/images/attachments/attachment-photo-4.png` — https://thb.tildacdn.com/tild3032-3732-4464-a530-323963336136/__LGCM-PhotoRoompng-.png
+- Hydraulic auger — `/images/attachments/hydraulic-auger.jpg` — https://thb.tildacdn.com/tild6161-3564-4336-b936-313931336664/gidrobur-delta-cd7-1.jpg
+- Hydraulic hammer — `/images/attachments/attachment-photo-6.png` — https://thb.tildacdn.com/tild3036-3735-4230-b463-303964353764/noroot.png
+- Forestry grapple — `/images/attachments/attachment-photo-7.png` — https://thb.tildacdn.com/tild6661-6530-4834-b130-376161623831/noroot.png
+- Trenching bucket — `/images/attachments/attachment-photo-8.png` — https://thb.tildacdn.com/tild6137-3965-4337-a566-303232303136/noroot.png
+
+Category labels follow the ordered image/category pairs presented in the public equipment section on the source page. The eight existing category names and the homepage caution are retained. The photos illustrate the source page's equipment categories; they do not assert a one-to-one SHANMON product fit, compatibility, stock or offer availability.

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "provenance": {
+    "source": "complete-visual-rebuild-baseline-20261211-104504",
+    "sha256": {
+      "/": "99263e08bb2cb0d96e5a7d54c2588f336654e5c5b875ce5edc0672bb234650de",
+      "/harakteristiki/": "e27a13d5242db2acd96f6e0633cd907e6fa5c433f5b1c0d0bad25d4f0da46895",
+      "/lizing/": "84d8d310b86aba43526b2b596140b2c130836aa852aed19c9cf23b3972a8f7f9",
+      "/shanmon-388/": "e3607be55813b68808f86b9521ec9697dd491b290079e3eee9d00be189e790cf",
+      "/zapchasti-shanmon/": "2151019da1fe50d56f1ba4559475586b13a2927d06b1721ae5482fda62d9cf9a"
+    }
+  },
+  "faq": {
+    "/": true,
+    "/harakteristiki/": false,
+    "/lizing/": true,
+    "/shanmon-388/": true,
+    "/zapchasti-shanmon/": true
+  },
+  "comparisonRows": [
+    [
+      "Параметр",
+      "SHANMON 388",
+      "SHANMON 388H"
+    ],
+    [
+      "Эксплуатационная масса",
+      "8200 кг",
+      "10800 кг"
+    ],
+    [
+      "Номинальная грузоподъёмность",
+      "2500 кг",
+      "2500 кг"
+    ],
+    [
+      "Фронтальный ковш",
+      "1.0 м³",
+      "1.2 м³"
+    ],
+    [
+      "Экскаваторный ковш",
+      "0.3 м³",
+      "0.3 м³"
+    ],
+    [
+      "Модель двигателя",
+      "Yuchai YC4A105Z-T20",
+      "YC4A105Z-T20"
+    ],
+    [
+      "Мощность",
+      "75 кВт",
+      "75 кВт / 102 л.с."
+    ],
+    [
+      "Колёсная база",
+      "2280 мм",
+      "2335 мм"
+    ]
+  ]
+}

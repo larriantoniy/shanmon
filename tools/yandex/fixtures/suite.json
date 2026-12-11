@@ -1,0 +1,15 @@
+{
+  "dataset": "synthetic_fixture",
+  "history": {"from": "2026-01-01", "to": "2026-12-08"},
+  "goals": [{"id": 123}],
+  "reports": {
+    "sources": [{"dimensions": [{"name": "organic"}], "metrics": [120, 95, 210]}],
+    "organic": [{"dimensions": [{"name": "Yandex"}], "metrics": [120, 95, 210]}],
+    "landing_pages": [{"dimensions": [{"name": "/?email=synthetic@example.invalid#private"}], "metrics": [120, 95, 210]}],
+    "popular_pages": [{"dimensions": [{"name": "/harakteristiki/"}], "metrics": [210]}],
+    "devices": [{"dimensions": [{"name": "mobile"}], "metrics": [120, 95, 210]}],
+    "geography": [{"dimensions": [{"name": "Russia"}, {"name": "Chelyabinsk Region"}], "metrics": [120, 95, 210]}],
+    "daily": [{"dimensions": [{"name": "2026-12-08"}], "metrics": [120, 95, 210]}],
+    "goals": [{"dimensions": [{"name": "2026-12-08"}], "metrics": [5]}]
+  }
+}
