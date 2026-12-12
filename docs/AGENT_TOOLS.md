@@ -2,6 +2,7 @@
 
 - Правила: `AGENTS.md`; технические permissions: `.opencode/opencode.json`. Глобальную конфигурацию не менять.
 - Семь активных ролей: Orchestrator, Frontend, DevOps, Test Automation, Reality Checker, SEO, UX.
+- `agents.agents-orchestrator.permissions` содержит только точный `git push origin main → ask` как исключение к общему запрету публикации. Это не разрешение новых релизов. Правило относится к фактически выбранному агенту: `/reload` не переключает Build в Orchestrator; нативное переключение текущей сессии проверено2026-12-12.
 - DevOps реализует local tooling; Test Automation — тесты; Reality Checker независимо проверяет и не исправляет исходники.
 - Shell/permissions/MCP не являются OS/network sandbox. Не обещать техническую изоляцию от любых файлов/сетей.
 - Playwright: только свежие localhost contexts, внешние запросы блокировать **до navigation**, формы — synthetic mocks. Никаких production/admin/личных профилей.

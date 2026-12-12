@@ -1,6 +1,15 @@
 # Текущее состояние SHANMON
 
-Обновлено: 2026-12-11. Это оперативная память, не журнал всех прошлых итераций.
+Обновлено: 2026-12-12. Это оперативная память, не журнал всех прошлых итераций.
+
+## Публикация 2026-12-12 — выполнена по отдельному разрешению
+- Проверенный код отправлен в `origin/main` после merge; на `myvps`, `/home/deploy/shanmon`, выполнен чистый fast-forward pull до `5e90ace`.
+- Docker build Vite5.4.21 и `nginx -t` прошли. Обновлён только `nginx` через `up -d --no-deps --no-build nginx`; Caddy и3x-ui сохранили прежние container IDs, время запуска и restart counts.
+- Production HTTPS **11/11 PASS**: пять HTML, robots/sitemap, CSS/JS и hero image побайтно совпали с принятой локальной dist; неизвестный URL вернул404. Формы и analytics JS не запускались.
+- Rollback image сохранён на VPS: `shanmon-site:rollback-20261212-5b55ae0b47d5`. Новый image: `sha256:4a875e18729b1106a4304a3d0c6dbcc33ff2cbf30b513b52ccf283156a698db3`.
+- Известные ограничения сборки:6 npm vulnerabilities (1moderate/5high); QA-only `@axe-core/playwright` требует Node>=22.12, builder использует Node20. Сборка прошла; runtime — статический Nginx, Node/devDependencies туда не копируются. Исправление зависимостей отдельно.
+- Причина прежнего permission blocker: активен был Build. По прямому указанию владельца текущая сессия нативно переключена на agents-orchestrator; только точный `git push origin main` получает `ask`, остальные запреты сохранены.
+- Evidence: gitignored `reports/orchestrator/deploy-20261212-http.json`. Прежние отметки «без deploy» ниже относятся к локальной cleanup-приёмке, не отменяют эту публикацию.
 
 ## Сайт
 - Завершены локальный визуальный rebuild и SEO пяти существующих URL.
@@ -26,9 +35,9 @@ Reality Checker независимо: SEO **510/510**, full browser **326/326**,
 - Independent cleanup/runtime/staging review PASS; полная эквивалентность498 substantive SEO assertions подтверждена отдельно. Raw artifacts не tracked; финальные evidence также перенесены в приватный архив.
 
 ## Не подтверждено
-Production indexing, поисковый рост, реальные заявки/доставка форм, цели, field CWV/INP, реальные устройства и полный assistive-technology audit.
+Фактическая индексация поисковиками, поисковый рост, реальные заявки/доставка форм, цели, field CWV/INP, реальные устройства и полный assistive-technology audit.
 Минимальный Product без offers/review/aggregateRating не обеспечивает Google Product rich results; фиктивные цены/рейтинги не добавляются.
 Локальные LCP/CLS — не CrUX и не результат мобильной сети.
 
 ## Следующий цикл
-Отдельное решение владельца о публикации; затем privacy-safe SHANMON-only snapshot, проверка целей и сопоставимых периодов с учётом reporting lag и изменения покрытия счётчика.
+После выполненной публикации: owner-run privacy-safe SHANMON-only snapshot, проверка целей/consent и сопоставимых периодов с учётом reporting lag и изменения покрытия счётчика. Новые push/deploy требуют нового решения владельца.
