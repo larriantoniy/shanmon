@@ -41,7 +41,10 @@
     "agents-orchestrator": {
       "mode": "primary",
       "hidden": false,
-      "description": "Coordinates autonomous local SHANMON development, specialists, testing and independent review."
+      "description": "Coordinates autonomous local SHANMON development, specialists, testing and independent review.",
+      "permissions": [
+        { "action": "shell", "resource": "git push origin main", "effect": "ask" }
+      ]
     },
     "frontend-developer": {
       "mode": "subagent",
