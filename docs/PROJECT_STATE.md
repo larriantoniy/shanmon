@@ -2,14 +2,18 @@
 
 Обновлено: 2026-12-13. Это оперативная память, не журнал всех прошлых итераций.
 
-## Фотогалерея — завершена локально
+## Фотогалерея — опубликована 2026-12-13
 - Владелец одобрил галерею шести разных фото на главной и два тематических фото в характеристиках; используются существующие разрешённые assets.
 - Ветка `feat/photo-gallery-20261213`. Сохраняются первый экран, дизайн, URL/SEO, формы и аналитика. Увеличение фото — без autoplay/тяжёлых библиотек, с keyboard/focus доступностью и адаптивной загрузкой.
 - Реализованы6фото/увеличение с Escape/стрелками/возвратом фокуса и2фото кабины/управления в характеристиках; lazy srcset400/760, оригиналы только по запросу. Hero/head/forms/analytics и остальные3страницы сохранены.
 - Build прошёл:9 modules,109ms. Первичная SEO-проверка выявила32 несовпадения fallback-размеров (исправлены в8img) и exact-app-SHA контракт из-за нового gallery import. Базовые fixtures не менялись: проверяется прежний SHA исходного тела app.js с единственным явно разрешённым импортом gallery.js; mutation/duplicate/other-import/missing-module тесты добавлены.
 - Финальная проверка: source/build SEO+self-tests **631/631**, targeted built-browser **108/108** (главная/характеристики,390/1440, lazy/srcset, все оригиналы, dialog/keyboard/focus, no-JS fallback, synthetic mocked form), unit **8/8**, negative SEO/helper **14/14**, diff-check PASS. Parent просмотрел код, diff, реальные desktop/mobile screenshots и финальные JSON; дополнительный review-agent не запускался.
 - Evidence: `reports/seo/gallery-tools-final-20261213-2205/report.json`, `reports/browser-qa/gallery-tools-final-20261213-2205/` (JSON+4screenshots). Первичные artifacts с замечаниями сохранены отдельно. Полная регрессия пяти routes, другие браузеры/реальные устройства, assistive technology и field performance не проверялись.
-- Статус: DONE локально, изменения в ветке `feat/photo-gallery-20261213`, без commit/push/deploy. Перед будущей публикацией — полная регрессия и новое разрешение владельца.
+- По отдельному разрешению «Публикуем» выполнена предрелизная полная регрессия **332/332**, source/build SEO+self-tests **631/631**, unit **8/8+14/14**, build PASS (9modules,126ms), diff-check PASS. Новые6ссылок на фото добавили проверки к прежним326; original91 сохранены.
+- Feature commit `46b6d25`, merge/published site revision `aa89ecf`, origin/main→чистый fast-forward pull на `myvps`. Docker build и nginx-t PASS, пересоздан только nginx с `--no-deps --no-build`; Caddy/3x-ui IDs/start/restarts не изменились.
+- Production HTTPS **31/31 PASS**:28файлов (5HTML, robots/sitemap, hero, CSS/JS,18gallery assets) побайтно равны принятой dist; подтверждены6ссылок галереи,2фото характеристик и404. Без browser JS, analytics и реальных форм.
+- Rollback на VPS: `shanmon-site:rollback-20261213-7eb02677d5fc`; новый image `sha256:f3a0ec93febee286d2098294f7a7f6b95d0ec83a6c39851263ca577a9a9073b9`. Evidence: `reports/orchestrator/gallery-deploy-20261213-http.json`, `reports/browser-qa/gallery-release-20261213/`, `reports/seo/gallery-release-20261213/`.
+- Статус: DONE, исходная feature-ветка сохранена. Разрешение этой публикации не распространяется на новые релизы.
 
 ## Публикация 2026-12-12 — выполнена по отдельному разрешению
 - Проверенный код отправлен в `origin/main` после merge; на `myvps`, `/home/deploy/shanmon`, выполнен чистый fast-forward pull до `5e90ace`.
