@@ -74,6 +74,20 @@ def stable(v):
     return json.dumps(v, ensure_ascii=False, sort_keys=True)
 
 
+def app_integration_contract(app_bytes, expected_sha, gallery_exists):
+    """Allow only the exact baseline app or one approved import + exact body."""
+    prefix = b'import "./gallery.js";\n\n'
+    exact = hashlib.sha256(app_bytes).hexdigest() == expected_sha
+    body_exact = (app_bytes.startswith(prefix)
+                  and hashlib.sha256(app_bytes[len(prefix):]).hexdigest() == expected_sha)
+    return dict(passed=exact or (body_exact and gallery_exists),
+                evidence=dict(originalAppBodyRetained=exact or body_exact,
+                              authorizedGalleryImport=body_exact,
+                              galleryModuleExists=gallery_exists,
+                              expectedOriginalAppSHA256=expected_sha,
+                              policy="Exact original app bytes, or exactly one approved gallery import prefix followed by those bytes."))
+
+
 def contract(doc):
     keys = set("id name action method enctype type required value autocomplete pattern minlength maxlength multiple form formaction formmethod".split())
     return [dict(tag=n["tag"], attrs={k: v for k, v in n["attrs"].items() if k in keys})
@@ -426,7 +440,8 @@ def main():
         changes[mode] = changed
         if not built:
             app = root / "app.js"
-            checks.append(dict(route="app.js", name="app.js exact baseline integration contract", passed=hashlib.sha256(app.read_bytes()).hexdigest() == app_sha))
+            checks.append(dict(route="app.js", name="original app body retained; only authorized gallery import allowed",
+                               **app_integration_contract(app.read_bytes(), app_sha, (root / "gallery.js").is_file())))
     if args.self_test:
         source = candidate
         raw = route_file(source, "/").read_text()

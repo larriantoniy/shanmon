@@ -5,6 +5,7 @@
 | ID | Задача | Статус / критерии |
 |---|---|---|
 | WEB-006 | Итоговый визуальный rebuild пяти URL | DONE локально; прежняя независимая приёмка PASS |
+| WEB-007 | Фотогалерея и тематические фото | DONE локально;6фото на главной+2в характеристиках, responsive/lazy/lightbox/keyboard; hero/forms/analytics сохранены. Build PASS, targeted108/108, SEO631/631, unit8/8+14/14; evidence в PROJECT_STATE.md. Без commit/push/deploy, полная регрессия перед публикацией |
 | SEO-005 | Комплексные SEO/коммерческие улучшения | DONE локально; independent SEO510/browser326 PASS; рост не измерен |
 | CLEAN-001 | Очистка, переносимые тесты, коммиты и merge | DONE; main merge680ac9c,17 hashes unchanged, independent review/parity PASS, post-merge QA PASS; см. CLEANUP_ACCEPTANCE.md |
 | DATA-001 | Сопоставимые данные и квалифицированные лиды | IN_PROGRESS; baseline получен, цели/Wordstat/новая история требуют данных владельца |

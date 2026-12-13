@@ -1,6 +1,15 @@
 # Текущее состояние SHANMON
 
-Обновлено: 2026-12-12. Это оперативная память, не журнал всех прошлых итераций.
+Обновлено: 2026-12-13. Это оперативная память, не журнал всех прошлых итераций.
+
+## Фотогалерея — завершена локально
+- Владелец одобрил галерею шести разных фото на главной и два тематических фото в характеристиках; используются существующие разрешённые assets.
+- Ветка `feat/photo-gallery-20261213`. Сохраняются первый экран, дизайн, URL/SEO, формы и аналитика. Увеличение фото — без autoplay/тяжёлых библиотек, с keyboard/focus доступностью и адаптивной загрузкой.
+- Реализованы6фото/увеличение с Escape/стрелками/возвратом фокуса и2фото кабины/управления в характеристиках; lazy srcset400/760, оригиналы только по запросу. Hero/head/forms/analytics и остальные3страницы сохранены.
+- Build прошёл:9 modules,109ms. Первичная SEO-проверка выявила32 несовпадения fallback-размеров (исправлены в8img) и exact-app-SHA контракт из-за нового gallery import. Базовые fixtures не менялись: проверяется прежний SHA исходного тела app.js с единственным явно разрешённым импортом gallery.js; mutation/duplicate/other-import/missing-module тесты добавлены.
+- Финальная проверка: source/build SEO+self-tests **631/631**, targeted built-browser **108/108** (главная/характеристики,390/1440, lazy/srcset, все оригиналы, dialog/keyboard/focus, no-JS fallback, synthetic mocked form), unit **8/8**, negative SEO/helper **14/14**, diff-check PASS. Parent просмотрел код, diff, реальные desktop/mobile screenshots и финальные JSON; дополнительный review-agent не запускался.
+- Evidence: `reports/seo/gallery-tools-final-20261213-2205/report.json`, `reports/browser-qa/gallery-tools-final-20261213-2205/` (JSON+4screenshots). Первичные artifacts с замечаниями сохранены отдельно. Полная регрессия пяти routes, другие браузеры/реальные устройства, assistive technology и field performance не проверялись.
+- Статус: DONE локально, изменения в ветке `feat/photo-gallery-20261213`, без commit/push/deploy. Перед будущей публикацией — полная регрессия и новое разрешение владельца.
 
 ## Публикация 2026-12-12 — выполнена по отдельному разрешению
 - Проверенный код отправлен в `origin/main` после merge; на `myvps`, `/home/deploy/shanmon`, выполнен чистый fast-forward pull до `5e90ace`.
