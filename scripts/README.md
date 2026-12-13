@@ -27,9 +27,9 @@ no private/local environment files are needed. Python uses only its standard
 library. Reports/screenshots/traces are recreated under ignored `reports/`.
 Choose new output labels on repeat runs; existing evidence is not overwritten.
 
-Current expected results: original QA units **8/8**, synthetic SEO units **8/8**,
+Current expected results: original QA units **8/8**, synthetic SEO units **14/14**,
 full browser **326/326**, layout **330/330**, targeted **186/186**, built browser
-**123/123**. SEO source/build checks are **499/499**, or **513/513** with the 14
+**123/123**. Pre-gallery SEO source/build checks were **499/499**, or **513/513** with the 14
 self-tests. The old **510** included 12 hashes of complete archived source files:
 these are replaced by one versioned-contract completeness check, not fake
 padding. All remaining **498** source/build assertions (including per-link,
@@ -37,6 +37,16 @@ asset, schema, form, H1, canonical, original tracking, module and app checks) an
 metadata/copy/schema change flags match the historical final report exactly.
 Counts can legitimately change when public link/asset inventory changes; do not
 lower criteria to restore a count.
+
+Gallery-only checks (after `npm run build`):
+`node scripts/gallery-qa.mjs new-gallery-label` (**108** assertions, loopback port
+4189, four screenshots). The optional label defaults to a unique timestamp/PID;
+existing output directories are rejected. WebP metadata is read using Node
+buffers (VP8/VP8L/VP8X), without OS image tools. This is not a full-route regression.
+The SEO app contract accepts the original SHA or exactly
+`import "./gallery.js";\n\n` followed by the byte-identical original body and a
+local `gallery.js`. The immutable original SHA and historical baseline mode are
+retained; arbitrary imports, duplicate imports and body edits remain failures.
 
 ## Fixture provenance
 

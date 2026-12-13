@@ -17,3 +17,16 @@ Accessory images (downloaded from the public equipment section rendered on https
 - Trenching bucket — `/images/attachments/attachment-photo-8.png` — https://thb.tildacdn.com/tild6137-3965-4337-a566-303232303136/noroot.png
 
 Category labels follow the ordered image/category pairs presented in the public equipment section on the source page. The eight existing category names and the homepage caution are retained. The photos illustrate the source page's equipment categories; they do not assert a one-to-one SHANMON product fit, compatibility, stock or offer availability.
+
+Machine gallery and contextual cabin photos (2026-12-13):
+Permission: existing project photographs, owner confirmation recorded in docs/PRODUCT_FACTS.md.
+Sources (unchanged originals):
+- assets/na-ploschadke-shanmon-388h.webp — front three-quarter view with loader bucket
+- assets/ekskavator-pogruzchik-shanmon-388h2.webp — side view
+- assets/kovsh-shanmon-388h.webp — machine with extended rear excavator arm
+- assets/kabina-shanmon-388h.webp — operator seat/cabin
+- assets/joystick-shanmon-388h.webp — joystick close-up
+- assets/zadnya-chast-shanmon-388h.webp — rear wheel/hydraulic details
+Derivatives: /images/gallery/<source basename>-400.webp and -760.webp.
+Generated locally with cwebp -q 82 -resize <400 or 760> 0; proportional downscaling only, no crop, watermark removal or source replacement. All originals exceed 760px width.
+Full-size copies under /images/gallery/originals/ are byte-identical to these six sources and loaded only by an explicit enlargement/navigation. These public copies are necessary for JS-free image links in the static build: Vite does not emit assets referenced only by anchor href. No extra full-size copies are used for the specifications page.

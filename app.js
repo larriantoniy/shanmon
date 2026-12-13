@@ -1,3 +1,5 @@
+import "./gallery.js";
+
 const navigation = document.querySelector(".nav-menu");
 
 if (navigation) {

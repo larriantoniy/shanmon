@@ -1,5 +1,6 @@
 """Synthetic, dependency-free negative unit fixtures for the active SEO checker."""
 import importlib.util
+import hashlib
 import unittest
 from pathlib import Path
 
@@ -59,6 +60,38 @@ class ContractTests(unittest.TestCase):
         self.assert_detected(PAGE.replace("</head>", '<script type="application/ld+json">'
                              '{"@type":"AggregateRating","ratingValue":5}</script></head>'),
                              "no new unapproved numeric prices review rating schema")
+
+
+class AppIntegrationTests(unittest.TestCase):
+    original = b'const form = document.querySelector("#request-form");\n'
+    prefix = b'import "./gallery.js";\n\n'
+
+    def accepts(self, value, gallery_exists=True):
+        return seo.app_integration_contract(
+            value, hashlib.sha256(self.original).hexdigest(), gallery_exists)["passed"]
+
+    def test_exact_original_without_gallery(self):
+        self.assertTrue(self.accepts(self.original, gallery_exists=False))
+
+    def test_one_authorized_prefix(self):
+        self.assertTrue(self.accepts(self.prefix + self.original))
+
+    def test_mutated_form_body(self):
+        for prefix in (b"", self.prefix):
+            with self.subTest(prefix=prefix):
+                self.assertFalse(self.accepts(prefix + self.original.replace(b"#request-form", b"#changed-form")))
+
+    def test_duplicate_import(self):
+        self.assertFalse(self.accepts(self.prefix + self.prefix + self.original))
+
+    def test_other_import(self):
+        for value in (b'import "./other.js";\n\n' + self.original,
+                      self.prefix + self.original + b'import "./other.js";\n'):
+            with self.subTest(value=value):
+                self.assertFalse(self.accepts(value))
+
+    def test_missing_gallery_module(self):
+        self.assertFalse(self.accepts(self.prefix + self.original, gallery_exists=False))
 
 
 if __name__ == "__main__":
