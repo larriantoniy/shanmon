@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расчёт простоя экскаватора-погрузчика — калькулятор потерь</title>
+  <meta name="description" content="Рассчитайте невыполненные часы, потерянную маржу и чистую стоимость замещения без двойного счёта. Пустой CSV-журнал для учёта остановок.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://shanmon74.ru/instrumenty/raschet-prostoya-ekskavatora-pogruzchika/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/downtime-calculator.js"></script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Главная","item":"https://shanmon74.ru/"},
+    {"@type":"ListItem","position":2,"name":"Сколько стоит простой экскаватора-погрузчика: расчёт без двойного счёта","item":"https://shanmon74.ru/instrumenty/raschet-prostoya-ekskavatora-pogruzchika/"}
+  ]}
+  </script>
+</head>
+<body class="page page--editorial">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header site-header--secondary">
+    <div class="container nav">
+      <a class="site-logo" href="/">
+        <span class="logo-brand">SHANMON</span>
+        <span class="logo-desc">Экскаватор-погрузчик 388H</span>
+        <span class="logo-geo">Челябинск / Урал</span>
+      </a>
+      <details class="nav-menu" open>
+        <summary>Меню</summary>
+        <nav class="menu" aria-label="Основная навигация">
+        <a href="/#price">Цена</a>
+        <a href="/harakteristiki/">Характеристики</a>
+        <a href="/#package">Комплектация</a>
+        <a href="/lizing/">Лизинг</a>
+        <a href="/zapchasti-shanmon/">Запчасти</a>
+        <a href="/#gallery">Фото</a>
+        <a href="/#contacts" class="menu__contact">Контакты</a>
+        </nav>
+      </details>
+      <a href="tel:+79320199993" class="header-phone" aria-label="Позвонить: +7 932 019-99-93"><img src="/phone.svg" alt=""><span>+7 932 019-99-93</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero--breadcrumb">
+      <nav class="container breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/instrumenty/raschet-prostoya-ekskavatora-pogruzchika/" aria-current="page">Сколько стоит простой экскаватора-погрузчика: расчёт без двойного счёта</a></li></ol></nav>
+      <div class="container editorial-intro"><p class="guide-kicker">Инструмент для своих заданий</p><h1>Сколько стоит простой экскаватора-погрузчика: расчёт без двойного счёта</h1><p class="lead">Считайте только подтверждённые оплачиваемые задания. Часы, выполненные собственной машиной или заменой, не потеряны. Выручка и маржа от одних часов не складываются.</p></div>
+    </section>
+    <section class="section"><div class="container editorial-body">
+      <h2>Калькулятор последствий остановки</h2>
+      <p>Все значения относятся к одному выбранному периоду и к заданиям с одинаковой ставкой. Если тарифы различаются, считайте их отдельно. Данные не отправляются, не сохраняются и не добавляются в адрес страницы; на этой странице нет аналитики. Поля пусты до ввода.</p>
+      <noscript><p class="calc-warning">Для интерактивного расчёта нужен JavaScript. Формулы ниже и пустой журнал доступны без него.</p></noscript>
+      <form id="downtime-form" class="downtime-form" novalidate hidden>
+        <fieldset><legend>Часы подтверждённых заданий за период</legend>
+          <label for="planned">Плановые оплачиваемые часы <span>ч, обязательно</span></label><input id="planned" name="planned" type="number" min="0" step="any" inputmode="decimal" required>
+          <label for="own">Выполнено своей машиной <span>ч, обязательно</span></label><input id="own" name="own" type="number" min="0" step="any" inputmode="decimal" required>
+          <label for="replacement">Выполнено заменой <span>ч, обязательно; не пересекаются со своими часами</span></label><input id="replacement" name="replacement" type="number" min="0" step="any" inputmode="decimal" required>
+        </fieldset>
+        <fieldset><legend>Ставки и дополнительные затраты за тот же период</legend>
+          <label for="revenue">Выручка за час <span>₽/ч, необязательно; если не подтверждена — оставьте пустым</span></label><input id="revenue" name="revenue" type="number" min="0" step="any" inputmode="decimal">
+          <label for="variable">Переменные затраты своей машины при работе <span>₽/ч, обязательно для денежного расчёта</span></label><input id="variable" name="variable" type="number" min="0" step="any" inputmode="decimal">
+          <label for="hire">Невозмещённая стоимость замены <span>₽ за замещённые часы; включая дополнительные затраты замены, но не повторяйте их ниже</span></label><input id="hire" name="hire" type="number" min="0" step="any" inputmode="decimal">
+          <label for="extras">Прочие дополнительные невозмещённые расходы <span>₽ за период; диагностика, ремонт, доставка без повторения включённых сумм</span></label><input id="extras" name="extras" type="number" min="0" step="any" inputmode="decimal">
+        </fieldset>
+        <p>Пустые поля расходов не означают ноль: если сумма неизвестна, соответствующий денежный результат не рассчитывается. Не включайте постоянные расходы как новую трату. Не вычитайте экономию топлива дважды.</p>
+        <p id="calc-error" class="calc-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--primary" disabled>Рассчитать</button>
+      </form>
+      <section id="calc-results" class="calc-results" aria-live="polite" aria-label="Результат расчёта">
+        <h3>Результат</h3><dl>
+          <div><dt>Невыполненные часы</dt><dd id="out-hours">не рассчитано</dd></div>
+          <div><dt>Недополученная выручка</dt><dd id="out-revenue">не рассчитано</dd></div>
+          <div><dt>Потерянная маржа</dt><dd id="out-margin">не рассчитано</dd></div>
+          <div><dt>Чистая стоимость замещения</dt><dd id="out-net">не рассчитано</dd></div>
+          <div><dt>Прочие невозмещённые расходы</dt><dd id="out-extras">не рассчитано</dd></div>
+          <div><dt>Итоговая оценка последствий</dt><dd id="out-total">не рассчитано</dd></div>
+        </dl><p id="calc-warning" class="calc-warning" hidden></p>
+      </section>
+      <section class="editorial-next"><h2>Формулы и границы расчёта</h2><p>Невыполненные часы = плановые − свои − заменённые. Недополученная выручка = невыполненные × выручка за час. Потерянная маржа = невыполненные × (выручка за час − переменные затраты своей машины за час). Чистая стоимость замещения = стоимость замены − переменные затраты своей машины × <strong>только замещённые</strong> часы. Итог = маржа + чистая стоимость замещения + прочие дополнительные расходы. Выручку к марже повторно не прибавляют.</p><p>Если ставка переменных затрат превышает выручку, маржа будет отрицательной: такая работа по указанным ставкам убыточна. Отрицательная чистая стоимость замещения показывает экономию лишь в этих заданиях, не общую выгоду от простоя. Перенесённое и позже оплаченное задание пересчитайте по факту; не начисляйте гипотетическую потерю оплаты.</p></section>
+      <section class="editorial-next"><h2>Условный пример: 5 200 ₽</h2><p>Все суммы ниже условные, не цены услуг SHANMON или рынка. План 10 оплачиваемых часов, своей машиной выполнено 0, заменой — 8; потеряно 2 часа. Выручка 1 000 ₽/ч, переменные затраты своей машины 300 ₽/ч. Недополученная выручка 2 000 ₽, маржа 2 × (1 000 − 300) = 1 400 ₽. Замена стоит 5 000 ₽; чистая стоимость 5 000 − 8 × 300 = 2 600 ₽. Диагностика 1 200 ₽; итог 1 400 + 2 600 + 1 200 = 5 200 ₽. Недополученную выручку 2 000 ₽ второй раз не прибавляют.</p></section>
+      <section class="editorial-next"><h2>Журнал остановки</h2><p>Запишите дату, машину и моточасы, задание, наблюдение оператора, начало остановки, время установления причины специалистом, ожидание детали или специалиста, возобновление работы и что выполнено позже или заменой. Наблюдение не является диагнозом. Плановое ТО учитывайте отдельно.</p><p><a class="btn btn--light" href="/journal-prostoya-template.csv" download="journal-prostoya-template.csv">Скачать пустой шаблон журнала (CSV)</a></p><p>Для обсуждения обслуживания уточняйте применимость документов конкретной комплектации и <a href="/zapchasti-shanmon/">порядок заказа детали</a>. Для предложения SHANMON 388H укажите задачу и регион в <a href="/#contacts">запросе</a>.</p></section>
+    </div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer">
+      <div>
+        <strong>ООО «АМУР»</strong>
+        <p>ИНН 2801273677 · ОГРН 1232800002181</p>
+      </div>
+      <div>
+        <p>© 2026 SHANMON. Все права защищены.</p>
+        <a href="/#contacts" class="text-link">Контакты</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -11,6 +11,7 @@
 | DATA-001 | Сопоставимые данные и квалифицированные лиды | IN_PROGRESS; baseline получен, цели/Wordstat/новая история требуют данных владельца |
 | RELEASE-001 | Публикация | DONE2026-12-12 по отдельному разрешению: origin/main, VPS5e90ace, nginx-only rebuild/recreate, HTTPS11/11 exact-dist PASS; новый deploy отдельно |
 | SEO-003 | Новые посадочные | PROPOSED; только самостоятельный intent и ценность, без дорвеев/каннибализации |
+| SEO-004 | Сравнение SHANMON 388H / JCB 4CX | RELEASE IN PROGRESS по разрешению владельца 2026-12-16: включено в восьмимаршрутную сборку; предрелизный gate и production ещё ожидаются. После публикации — измерение 14/30/60/90 дней |
 | AUTO-001 | Unattended запуск | BLOCKED прежней provider error; текущий model access не переаудитирован |
 | AUTO-002 | Расписание | PROPOSED, не разрешено и не установлено; без нового scheduler |
 

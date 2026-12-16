@@ -229,6 +229,71 @@ li + li { margin-top: 8px; }
 .hero--parts .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .page--parts main > .section:not(.process-section):not(.contact-section) .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+/* Decision guide: source-aware comparison, not a second product catalogue. */
+.guide-hero__layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.guide-kicker { color: var(--steel); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 18px; }
+.guide-note { padding: 28px; background: var(--paper); border-top: 4px solid var(--yellow); }
+.guide-note h2 { font-size: 21px; }
+.guide-note p { color: var(--muted); font-size: 15px; margin-top: 14px; }
+.guide-table { min-width: 720px; table-layout: fixed; }
+.guide-table th { width: auto; }
+.guide-table thead th { color: var(--ink); font-weight: 700; }
+.guide-table thead th:first-child { width: 22%; }
+.guide-table tbody th { color: var(--ink); font-weight: 700; }
+.guide-table td { color: var(--ink); font-weight: 400; }
+.guide-table caption { text-align: left; padding: 12px 20px; font-weight: 700; }
+.guide-scroll-hint { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.guide-after-table { margin-top: 22px; }
+.guide-sources p + p { margin-top: 20px; }
+.page--guide .purchase p { color: #e4edf1; margin-top: 18px; }
+.page--guide .purchase .guide-cta-note { font-size: 14px; }
+
+/* Buyer guide and local downtime worksheet. */
+.editorial-intro, .editorial-body { max-width: 860px; }
+.editorial-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 30px; }
+.editorial-links { margin-top: 28px; }
+.editorial-intro .lead { max-width: 70ch; }
+.editorial-body > p + p { margin-top: 16px; }
+.editorial-body h2 { font-size: clamp(24px, 2.2vw, 30px); }
+.editorial-toc { margin-block: 36px; padding: 26px; background: var(--surface); }
+.editorial-toc h2 { font-size: 22px; }
+.editorial-toc ol { margin-bottom: 0; padding-left: 24px; columns: 2; column-gap: 32px; }
+.editorial-toc li { break-inside: avoid; margin-top: 10px; }
+.editorial-item, .editorial-next { padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.editorial-item p, .editorial-next p { margin-top: 16px; }
+.editorial-tick { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; font-weight: 600; cursor: pointer; }
+.editorial-tick input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--steel); }
+.editorial-progress { margin-block: 24px; font-weight: 700; }
+.editorial-print { margin-bottom: 16px; }
+.editorial-print-fallback { color: var(--muted); font-size: 14px; }
+.editorial-next { margin-top: 36px; }
+.downtime-form { margin-block: 28px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--line); background: var(--surface); }
+.downtime-form fieldset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 230px); gap: 14px 24px; min-width: 0; padding: 0 0 24px; margin: 0 0 24px; border: 0; border-bottom: 1px solid var(--line); }
+.downtime-form legend { padding: 0 0 18px; font-size: 20px; font-weight: 700; }
+.downtime-form label { align-self: center; font-weight: 600; }
+.downtime-form label span { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.downtime-form input { width: 100%; min-width: 0; min-height: 48px; border: 1px solid #879da9; border-radius: 3px; background: white; padding: 8px 12px; }
+.downtime-form input[aria-invalid="true"] { border-color: #a12020; border-width: 2px; }
+.downtime-form p { margin-bottom: 20px; }
+.calc-error, .calc-warning { padding: 14px 18px; border-left: 4px solid #9a4314; background: #fff3e5; }
+.calc-results { margin-block: 40px; padding: 24px; border-top: 4px solid var(--yellow); background: var(--surface); }
+.calc-results h3 { margin-bottom: 16px; }
+.calc-results dl { margin: 0; }
+.calc-results dl > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-top: 1px solid var(--line); }
+.calc-results dt { max-width: 60%; }
+.calc-results dd { margin: 0; font-weight: 700; text-align: right; }
+.calc-results .calc-warning { margin-top: 20px; }
+@media (max-width: 600px) {
+  .editorial-toc ol { columns: 1; }
+  .downtime-form fieldset { grid-template-columns: 1fr; gap: 8px; }
+  .downtime-form input { margin-bottom: 12px; }
+}
+@media print {
+  .page--editorial .site-header, .page--editorial .site-footer, .page--editorial .breadcrumbs, .page--editorial .editorial-toc, .page--editorial .editorial-photos, .page--editorial .editorial-print, .page--editorial .editorial-print-fallback { display: none; }
+  .page--editorial .hero, .page--editorial .section { padding-block: 12px; background: white; }
+  .page--editorial .editorial-item { break-inside: avoid; }
+}
+
 @media (max-width: 1100px) {
   .nav { min-height: 86px; gap: 24px; }
   .nav-menu { order: 3; margin-left: 0; }
@@ -247,6 +312,7 @@ li + li { margin-top: 8px; }
   .feature-list > * { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 780px) {
+  .guide-hero__layout { grid-template-columns: 1fr; }
   :root { --gutter: 24px; }
   .hero__grid, .hero--reference .hero__grid, .hero--finance .hero__grid, .hero--parts .hero__grid, .hero--model .hero__grid { grid-template-columns: 1fr; }
   .hero { padding-block: 36px; }

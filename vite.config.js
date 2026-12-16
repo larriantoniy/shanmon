@@ -14,7 +14,10 @@ export default defineConfig({
         lizing: "lizing/index.html",
         harakteristiki: "harakteristiki/index.html",
         shanmon388: "shanmon-388/index.html",
-        zapchastiShanmon: "zapchasti-shanmon/index.html"
+        zapchastiShanmon: "zapchasti-shanmon/index.html",
+        jcbComparison: "sravnenie/shanmon-388h-jcb-4cx/index.html",
+        buyerChecklist: "pokupka/proverka-ekskavatora-pogruzchika/index.html",
+        downtimeCalculator: "instrumenty/raschet-prostoya-ekskavatora-pogruzchika/index.html"
       }
     }
   }

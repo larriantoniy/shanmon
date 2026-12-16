@@ -172,6 +172,39 @@ def risky_prices(s):
     return set(re.findall(r"\b\d[\d\s.,]*\s*(?:₽|руб(?:лей|ля)?\.?)", s, re.I))
 
 
+EXAMPLE_ROUTE = "/instrumenty/raschet-prostoya-ekskavatora-pogruzchika/"
+EXAMPLE_HEADING = "Условный пример: 5 200 ₽"
+EXAMPLE_DISCLAIMER = "Все суммы ниже условные, не цены услуг SHANMON или рынка."
+EXAMPLE_AMOUNTS = {"300 ₽", "1 000 ₽", "1 200 ₽", "1 400 ₽", "2 000 ₽", "2 600 ₽", "5 000 ₽", "5 200 ₽"}
+
+
+def guarded_visible_prices(doc, route):
+    """Only exempt the eight explicitly fictional amounts in one labelled section.
+
+    An identical amount elsewhere still trips the claim guard. Schema is separate
+    and never exempt. Missing heading/disclaimer or duplicate section removes the
+    exemption entirely; this is intentionally a very narrow editorial contract.
+    """
+    def without(node, excluded):
+        if node is excluded or hidden(node):
+            return ""
+        return "".join(c if isinstance(c, str) else without(c, excluded) for c in node["children"])
+
+    if route != EXAMPLE_ROUTE:
+        return risky_prices(visible_text(doc.root)), []
+    sections = [n for n in doc.find("section") if not hidden(n)
+                and "editorial-next" in n["attrs"].get("class", "").split()
+                and any(norm(visible_text(h)) == EXAMPLE_HEADING
+                        for h in doc.find("h2") if ancestor(h, n))]
+    if len(sections) != 1 or not any(norm(visible_text(p)).startswith(EXAMPLE_DISCLAIMER)
+                                      for p in doc.find("p") if ancestor(p, sections[0])):
+        return risky_prices(visible_text(doc.root)), []
+    section = sections[0]
+    included = risky_prices(visible_text(section))
+    allowed = included & EXAMPLE_AMOUNTS
+    return risky_prices(without(doc.root, section)) | (included - allowed), sorted(allowed)
+
+
 def guarded_schema(nodes):
     return Counter(stable(n) for n in nodes if n.get("@type") in {"Review", "AggregateRating"}
                    or any(k in n for k in ("price", "lowPrice", "highPrice", "ratingValue", "reviewCount")))
@@ -283,9 +316,13 @@ def validate(docs, root, baseline, expected, built=False, strict=True, asset_roo
             c("Product does not directly declare seller", all("seller" not in p for p in products))
         # This is a conservative new-claim guard, not a fact verifier.
         prior = baseline.get(route)
-        new_prices = risky_prices(visible_text(doc.root)) - set(prior["numericPrices"] if prior else [])
+        guarded_prices, excepted = guarded_visible_prices(doc, route)
+        new_prices = guarded_prices - set(prior["numericPrices"] if prior else [])
         additions = list((guarded_schema(schemas) - Counter(prior["guardedSchema"] if prior else {})).elements())
-        c("no new unapproved numeric prices review rating schema", not new_prices and not additions, dict(newNumericPrices=sorted(new_prices), newSchemaClaims=additions))
+        c("no new unapproved numeric prices review rating schema", not new_prices and not additions,
+          dict(newNumericPrices=sorted(new_prices), newSchemaClaims=additions,
+               exceptedConditionalExamplePrices=excepted,
+               policy="Exact calculator-route conditional example section + disclaimer + eight fixed amounts only; no exception outside section or for schema."))
         for n in doc.find("a"):
             ref = n["attrs"].get("href")
             target = local(route, ref) if ref is not None else None
@@ -390,8 +427,18 @@ def main():
             set(b) == set(public_contract(HTML(""))) for b in baseline.values()))]
     expected_fixture = json.loads((ROOT / args.manifest).read_text()) if args.manifest else defaults
     expected = expected_fixture["paths"]
+    drafts = expected_fixture.get("draftPaths", [])
     if len(expected) != len(set(expected)) or any(not re.fullmatch(r"/(?:[a-z0-9-]+/)*", r) for r in expected):
         raise ValueError("Fixture paths must be unique canonical directory routes")
+    if len(drafts) != len(set(drafts)) or set(drafts) & set(expected) or any(
+        not re.fullmatch(r"/(?:[a-z0-9-]+/)+", r) for r in drafts
+    ):
+        raise ValueError("Draft routes must be unique canonical paths outside published routes")
+    if drafts:
+        preview_fixture = json.loads((ROOT / "scripts/fixtures/seo-eight-routes.json").read_text())
+        checks.append(dict(route="fixture", name="eight-route preview fixture includes published and draft routes",
+                           passed=set(preview_fixture["paths"]) == set(expected) | set(drafts)
+                           and set(preview_fixture.get("intents", {})) == set(preview_fixture["paths"])))
     intents = expected_fixture.get("intents")
     checks.append(dict(route="*", name="new routes require explicit unique intent fixture", passed=not (set(expected) - set(baseline_paths)) or bool(intents and set(intents) == set(expected) and all(intents.values()) and len(set(intents.values())) == len(expected))))
     before = {}
@@ -402,6 +449,11 @@ def main():
         for f in tracked:
             before[str(f)] = hashlib.sha256(f.read_bytes()).hexdigest()
         checks.append(dict(route=mode, name="sitemap exact expected canonical URL set without duplicates", passed=len(urls) == len(expected) and set(urls) == {ORIGIN + r for r in expected}, evidence=urls))
+        for draft in drafts:
+            draft_file = route_file(root, draft)
+            checks.append(dict(route=mode + draft, name="draft source retained / excluded from dist",
+                               passed=not draft_file.exists() if built else draft_file.is_file(),
+                               evidence=str(draft_file.relative_to(root))))
         if built:
             actual_html = sorted(str(f.relative_to(root)) for f in root.rglob("*.html"))
             # Public search-engine ownership tokens are assets, not indexable
@@ -434,11 +486,33 @@ def main():
                 before[str(f)] = hashlib.sha256(raw).hexdigest()
                 docs[r] = HTML(raw.decode())
         result, changed = validate(docs, root, baseline, expected, built, not args.baseline_only, ROOT if args.baseline_only else None, tracking_coverage=not args.baseline_only)
+        if drafts:
+            draft_links = []
+            for route, doc in docs.items():
+                for node in doc.find("a"):
+                    href = node["attrs"].get("href", "")
+                    target = local(route, href)
+                    if target and target[0] in drafts:
+                        draft_links.append(dict(route=route, href=href))
+            checks.append(dict(route=mode, name="no published page links to draft routes",
+                               passed=not draft_links, evidence=draft_links))
         for c in result:
             c["mode"] = mode
         checks.extend(result)
         changes[mode] = changed
         if not built:
+            for draft in drafts:
+                draft_file = route_file(root, draft)
+                if draft_file.is_file():
+                    # Preserve a separate source-only editorial contract. Never
+                    # require a draft to be in the built sitemap or dist.
+                    draft_doc = HTML(draft_file.read_text())
+                    draft_result, _ = validate({**docs, draft: draft_doc}, root, baseline,
+                                               [*expected, draft], tracking_coverage=True)
+                    for item in draft_result:
+                        if item["route"] == draft:
+                            item["mode"] = "draft-source"
+                            checks.append(item)
             app = root / "app.js"
             checks.append(dict(route="app.js", name="original app body retained; only authorized gallery import allowed",
                                **app_integration_contract(app.read_bytes(), app_sha, (root / "gallery.js").is_file())))
@@ -503,6 +577,36 @@ def main():
             result, _ = validate(fixture, source, baseline, expected, strict=False, asset_root=ROOT if args.baseline_only else None, tracking_coverage=True)
             detected = any(c["route"] == "/" and c["name"] == "one exact original Metrika initialization and noscript pixel" and not c["passed"] for c in result)
             checks.append(dict(route="fixture", name="negative tracking self-test detects " + label, passed=detected))
+        if EXAMPLE_ROUTE in docs:
+            target = "no new unapproved numeric prices review rating schema"
+            example = docs[EXAMPLE_ROUTE].raw
+            def guard(value, route=EXAMPLE_ROUTE):
+                mutated_docs = dict(docs)
+                mutated_docs[route] = HTML(value)
+                result, _ = validate(mutated_docs, source, baseline, expected, strict=False,
+                                     asset_root=ROOT if args.baseline_only else None)
+                return next(c for c in result if c["route"] == route and c["name"] == target)
+            positive = guard(example)
+            checks.append(dict(route="fixture", name="conditional example exactly eight amounts accepted in labelled section",
+                               passed=positive["passed"] and set(positive["evidence"]["exceptedConditionalExamplePrices"]) == EXAMPLE_AMOUNTS))
+            example_mutations = [
+                ("same allowed price outside section", example.replace("</main>", "<p>Продажа: 5 200 ₽</p></main>", 1)),
+                ("unlisted price inside section", example.replace(EXAMPLE_DISCLAIMER, EXAMPLE_DISCLAIMER + " Пример 9 999 ₽.", 1)),
+                ("missing conditional disclaimer", example.replace(EXAMPLE_DISCLAIMER, "Стоимость не уточнена.", 1)),
+                ("mismatched conditional heading", example.replace(EXAMPLE_HEADING, "Стоимость: 5 200 ₽", 1)),
+                ("schema numeric price", example.replace('"@type":"BreadcrumbList"', '"@type":"BreadcrumbList","price":"5200"', 1)),
+            ]
+            for label, mutated in example_mutations:
+                assert mutated != example, "Mutation did not apply: " + label
+                outcome = guard(mutated)
+                checks.append(dict(route="fixture", name="negative conditional example detects " + label,
+                                   passed=not outcome["passed"], evidence=outcome["evidence"]))
+            other_route = next(r for r in docs if r not in {EXAMPLE_ROUTE, "/"})
+            other = docs[other_route].raw
+            assert "</main>" in other
+            outside = guard(other.replace("</main>", "<p>Продажа: 5 200 ₽</p></main>", 1), other_route)
+            checks.append(dict(route="fixture", name="negative conditional example detects identical price on another route",
+                               passed=not outside["passed"], evidence=outside["evidence"]))
     checks.append(dict(route="*", name="parsed HTML stable during offline run", passed=all(hashlib.sha256(Path(f).read_bytes()).hexdigest() == h for f, h in before.items())))
     summary = dict(passed=sum(c["passed"] for c in checks), failed=sum(not c["passed"] for c in checks))
     report = dict(summary=summary, mode="baseline-only" if args.baseline_only else "candidate", checks=checks, changes=changes, hashes=before,
