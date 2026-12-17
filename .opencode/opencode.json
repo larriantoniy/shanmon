@@ -41,7 +41,7 @@
     "agents-orchestrator": {
       "mode": "primary",
       "hidden": false,
-      "description": "Coordinates autonomous local SHANMON development, specialists, testing and independent review.",
+      "description": "Owns scoped SHANMON outcomes using FAST/STANDARD/EXPERIMENT/CRITICAL modes, minimal specialists and risk-based review.",
       "permissions": [
         { "action": "shell", "resource": "git push origin main", "effect": "ask" }
       ]
@@ -64,6 +64,7 @@
     "reality-checker": {
       "mode": "subagent",
       "hidden": false,
+      "description": "Independent scoped acceptance and P0–P3 review; P2/P3 do not block.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "subagent", "resource": "*", "effect": "deny" },

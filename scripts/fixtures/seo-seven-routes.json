@@ -1,0 +1,21 @@
+{
+  "paths": [
+    "/",
+    "/lizing/",
+    "/harakteristiki/",
+    "/shanmon-388/",
+    "/zapchasti-shanmon/",
+    "/pokupka/proverka-ekskavatora-pogruzchika/",
+    "/instrumenty/raschet-prostoya-ekskavatora-pogruzchika/"
+  ],
+  "draftPaths": ["/sravnenie/shanmon-388h-jcb-4cx/"],
+  "intents": {
+    "/": "model-purchase",
+    "/harakteristiki/": "technical-specifications",
+    "/lizing/": "leasing-request",
+    "/shanmon-388/": "model-comparison",
+    "/zapchasti-shanmon/": "parts-selection",
+    "/pokupka/proverka-ekskavatora-pogruzchika/": "pre-purchase-inspection",
+    "/instrumenty/raschet-prostoya-ekskavatora-pogruzchika/": "downtime-cost-calculator"
+  }
+}
